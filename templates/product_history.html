@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Product History{% endblock %}
+{% block content %}
+<h1>Product Inventory History</h1>
+
+<form method="GET" class="form-box">
+  <label>Select a Product</label>
+  <select name="product_id" onchange="this.form.submit()">
+    <option value="">-- Select --</option>
+    {% for p in products %}
+    <option value="{{ p.product_id }}" {% if p.product_id == selected_product_id %}selected{% endif %}>
+      {{ p.product_name }}
+    </option>
+    {% endfor %}
+  </select>
+</form>
+
+{% if selected_product_id %}
+  {% if history_data %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>{% for col in history_data[0].keys() %}<th>{{ col }}</th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% for row in history_data %}
+        <tr>{% for val in row.values() %}<td>{{ val }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="flash info">No history found for the product selected.</div>
+  {% endif %}
+{% endif %}
+{% endblock %}

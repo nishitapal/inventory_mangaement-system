@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Receive Reorder{% endblock %}
+{% block content %}
+<h1>Mark Reorder as Received</h1>
+
+{% if not pending_reorders %}
+  <div class="flash info">No pending orders to receive.</div>
+{% else %}
+<form method="POST" class="form-box">
+  <label>Select Reorder to Mark as Received</label>
+  <select name="reorder_id" required>
+    {% for r in pending_reorders %}
+    <option value="{{ r.reorder_id }}">ID {{ r.reorder_id }} - {{ r.product_name }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Mark as Received</button>
+</form>
+{% endif %}
+{% endblock %}

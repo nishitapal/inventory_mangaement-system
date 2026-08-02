@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Operational Tasks{% endblock %}
+{% block content %}
+<h1>Operational Tasks</h1>
+
+<div class="task-links">
+  <a class="task-card" href="{{ url_for('add_product') }}">
+    ➕<br>Add New Product
+  </a>
+  <a class="task-card" href="{{ url_for('product_history') }}">
+    📜<br>Product History
+  </a>
+  <a class="task-card" href="{{ url_for('place_reorder_route') }}">
+    🔁<br>Place Reorder
+  </a>
+  <a class="task-card" href="{{ url_for('receive_reorder') }}">
+    ✅<br>Receive Reorder
+  </a>
+</div>
+{% endblock %}

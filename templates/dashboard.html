@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>📦 Inventory and Supply Chain Dashboard</h1>
+
+<h2>📊 Basic Metrics</h2>
+<hr>
+
+<div class="metric-grid">
+  {% for title, value in basic_info.items() %}
+  <div class="metric-card">
+    <div class="metric-title">{{ title }}</div>
+    <div class="metric-value">{{ value }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="flash success">Summary data reflects the latest records.</div>
+<hr>
+
+{% for label, data in tables.items() %}
+  <h2>{{ label }}</h2>
+  {% if data %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          {% for col in data[0].keys() %}<th>{{ col }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in data %}
+        <tr>
+          {% for val in row.values() %}<td>{{ val }}</td>{% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p>No data found.</p>
+  {% endif %}
+  <hr>
+{% endfor %}
+{% endblock %}
